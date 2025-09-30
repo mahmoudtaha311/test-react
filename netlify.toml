@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "build"
+
+# ✅ API proxy - لازم يجي الأول
+[[redirects]]
+  from = "/api/*"
+  to = "http://target-acadmi.runasp.net/api/:splat"
+  status = 200
+  force = true
+
+# ✅ SPA fallback - يجي في الآخر
+[[redirects]]
+  from = "/*"
+  to = "/index.html" 
+  status = 200
